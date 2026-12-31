@@ -151,6 +151,9 @@ class DocsTests(unittest.TestCase):
         self.assertIn("包括但不限于", skill)
         self.assertIn('"tool_type": "3d_html | general"', skill)
         self.assertLess(skill.count("\n"), 500)
+        self.assertNotIn("范围只此一类", skill)
+        self.assertNotIn("只支持 3D HTML", skill)
+        self.assertEqual(skill.count("- **R25 迭代修正"), 1)
         for banned in ("画图/写码/测模型", "~/bin/websearch", "tavily", "search_chain", "model_profiles.md"):
             self.assertNotIn(banned, skill, banned)
 
