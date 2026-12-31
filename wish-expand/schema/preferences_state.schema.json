@@ -10,11 +10,13 @@
     "state_line": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "schema", "mode", "layer1_count", "hint_shown", "candidates", "updated_at"],
+      "required": ["type", "schema", "mode", "layer1_count", "hint_shown", "interactive_rounds", "extract_count", "candidates", "updated_at"],
       "properties": {
         "type": {"const": "state"},
         "schema": {"const": 1, "description": "格式版本，固定 1"},
-        "mode": {"enum": ["auto", "interactive"], "description": "auto=第一层（默认）；interactive=第二层。新会话第一次使用强制回 auto"},
+        "mode": {"enum": ["auto", "interactive"], "description": "兼容字段；模式以当前对话为准，不靠该字段切层"},
+        "interactive_rounds": {"type": "integer", "minimum": 0, "description": "保留字段；当前流程不依赖跨会话整理窗"},
+        "extract_count": {"type": "integer", "minimum": 0, "description": "保留字段；当前流程不依赖跨会话整理窗"},
         "layer1_count": {"type": "integer", "minimum": 0, "description": "第一层成功交付累计（跨会话；第二层不算；满 5 触发开关告知）"},
         "hint_shown": {"type": "boolean", "description": "开关提示是否已展示（每用户仅一次）"},
         "candidates": {
@@ -26,7 +28,7 @@
             "properties": {
               "category": {"enum": ["style", "detail_level", "language", "structure", "constraint", "other"]},
               "rule": {"type": "string", "maxLength": 120},
-              "scope": {"enum": ["image", "code", "model_test", "all"]},
+              "scope": {"enum": ["3d_html", "image", "code", "model_test", "all"]},
               "count": {"type": "integer", "minimum": 1},
               "last_seen_at": {"type": "string", "format": "date-time"}
             }
@@ -44,7 +46,7 @@
         "id": {"type": "string", "pattern": "^p_[0-9a-f]{8}$", "description": "唯一稳定编号；手改缺 id 时加载器按 category|scope|rule 哈希补生"},
         "category": {"enum": ["style", "detail_level", "language", "structure", "constraint", "other"], "description": "未知类别加载时归 other"},
         "rule": {"type": "string", "maxLength": 120, "description": "可复用偏好规则短句；禁止写具体愿望主体/一次性细节"},
-        "scope": {"enum": ["image", "code", "model_test", "all"]},
+        "scope": {"enum": ["3d_html", "image", "code", "model_test", "all"]},
         "source": {"enum": ["explicit_remember", "repeated_correction", "manual"], "description": "强度：explicit_remember > repeated_correction > manual（合并时取强）"},
         "evidence": {"type": "string", "maxLength": 120, "description": "可解释依据短句；不抄愿望细节、不存聊天全文"},
         "created_at": {"type": "string", "format": "date-time"},

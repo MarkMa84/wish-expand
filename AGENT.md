@@ -1,12 +1,12 @@
 # Agent 复刻与维护步骤
 
 1. 只有一个 skill 目录 `wish-expand/`；规则、模板、脚本、测试都在里面。
-2. 修改后运行：
+2. 范围只做 **3D HTML**（用 3D 做网页场景，如 Three.js 单页）；不叫 3D 建模，不扩展成通用图片/写码/测模型/文本工具。其他愿望直接说明不支持。
+3. 不联网、不依赖任何本机私有工具或搜索脚本；只用原话、偏好、内置规则与模板。
+4. 修改后运行：
    ```bash
    python3 wish-expand/tests/test_hard_checks.py
    python3 wish-expand/scripts/validate_output.py --selftest
    ```
-3. 模型档位由 R24 自动判断，不问用户；原则同一套，显式程度按模型容量调。
-4. 新增规则：同步更新 `SKILL.md`、`references/`，必要时加测试；写通用原则，不绑定具体场景或内部版本代号。
-5. 偏好状态在 `~/.wish-expand/preferences.jsonl`；测试用 `WISH_EXPAND_PREFS` 指向临时文件，别污染真实状态。
-6. 对外发布前检查：无 token/密钥、无内网地址、无本机绝对路径、无内部代号；LICENSE 保留 Apache-2.0。
+5. 偏好状态在 `~/.wish-expand/preferences.jsonl`；测试用 `WISH_EXPAND_PREFS` 指向临时文件，别污染真实状态。模式只在当前对话，不写文件切层。
+6. 对外发布前检查：无 token/密钥、无内网地址、无本机绝对路径、无内部代号、无本地搜索依赖；LICENSE 保留 Apache-2.0。

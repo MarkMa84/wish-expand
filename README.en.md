@@ -1,26 +1,26 @@
 # wish-expand
 
-**Wish Expand** · A prompt-expansion tool for people who are new to AI: one vague wish becomes a copy-ready prompt.
+**Wish Expand** · A prompt-expansion tool for people who want 3D HTML: one vague wish becomes a copy-ready 3D HTML production prompt.
 
-Many people get stuck at the first step with AI: they do not know what input it accepts or what conditions make a good result more likely. A vague wish handed straight to AI often produces vague output, and learning by trial and error is slow. wish-expand keeps the user's original words and, following public general practice, expands the wish within clear boundaries into a prompt that AI can understand and execute more reliably. It only produces the prompt; it does not run the target tool.
+It does one thing: **3D HTML** (web 3D scenes, e.g. a Three.js single page). It is not 3D modelling, generic image generation, generic coding, model benchmarking or text writing. Given one vague wish, wish-expand keeps the original words and fills in scene identity, focus, lighting, materials, physics, interaction and acceptance using built-in 3D HTML rules, so an AI can build a readable, working web 3D scene more reliably. It only produces the prompt; it does not run the target tool.
 
 > 中文版：[README.md](README.md) ｜ Steps for an AI agent: [AGENT.md](AGENT.md)
 
 ## Who it is for
 
-- **New to AI**: not sure what format or conditions to give AI, just wants the wish made clear
-- **Image / code / model testing**: one structure for all three, with output ready to paste
-- **Has personal habits**: stable preferences from interactive sessions carry over after switching back to the default mode
+- **People who want a 3D HTML scene**: want AI to build a web 3D scene but cannot describe the look, structure, interaction and acceptance
+- **People reproducing a 3D web effect**: have a visual wish and want a more reliable production prompt
+- **People with personal habits**: stable preferences from interactive sessions carry over after switching back to the default mode
 
 ## Features
 
-- **One wish is enough**: keeps the original words and fills in the conditions AI needs
-- **Three task types**: image / code / model testing, each with its own expansion structure
-- **Bounded expansion**: does not change the goal or invent requirements
-- **Automatic model adaptation**: different wording for local and cloud models; users do not need to learn the difference
-- **Two modes**: automatic expansion by default, no questions; say "open layer two" when you want to align direction first
+- **Focused on 3D HTML only**: not 3D modelling and not a general-purpose prompt expander
+- **One wish is enough**: keeps original words and fills in the conditions a 3D HTML scene needs
+- **Built-in scene rules**: scene identity, focus hierarchy, light and colour, materials, physics, final touches, stability, acceptance
+- **Two modes**: automatic expansion by default, no questions; say "open layer two" to align first
 - **Learns over time**: stable preferences collected during interaction are reused automatically
-- **Prompt only**: does not execute the target tool
+- **Prompt only**: no runnable project, no code execution, no model calls
+- **Offline, no local dependencies**: no external search, no private local tools; ships with its own rules and templates
 
 ## Requirements
 
@@ -29,7 +29,8 @@ Many people get stuck at the first step with AI: they do not know what input it 
 | Host | An AI tool that supports Agent Skills (tested on DSH) |
 | Python | 3.9+ |
 | Dependencies | None; Python standard library only |
-| Model | Local or cloud; selected automatically |
+| Network | Not required; the skill itself does not go online |
+| Target | 3D HTML (web 3D scenes) wishes only |
 
 In short: install it in an Agent Skills host; no extra service and no model weights needed.
 
@@ -39,8 +40,8 @@ In short: install it in an Agent Skills host; no extra service and no model weig
 |---|---|---|
 | When | You want a prompt from one wish | You are unsure of the direction and want to align first |
 | How | Just state the wish | Say "open layer two" or "interactive expansion" |
-| Cost | No interruption; relies on general practice | A few extra turns; can correct and fill blind spots |
-| Output | A ready-to-paste prompt | Aligned prompt plus remembered stable preferences |
+| Cost | No interruption; relies on built-in rules | A few extra turns; can correct and fill blind spots |
+| Output | A ready-to-paste 3D HTML prompt | Aligned prompt plus remembered stable preferences |
 
 ## Quick start
 
@@ -50,14 +51,14 @@ mkdir -p ~/.dsh/skills
 ln -s ~/wish-expand/wish-expand ~/.dsh/skills/wish-expand
 ```
 
-Then give the AI a wish, for example: "Draw a rainy-night convenience store, miniature-model look."
+Then give it a 3D HTML wish, for example: "Build a rainy-night convenience store as a 3D HTML scene, miniature-model look."
 
 ## Interface
 
 | Entry | Description |
 |---|---|
 | `SKILL.md` | Rules and main flow |
-| `references/` | Expansion templates, preference protocol, model profiles |
+| `references/expand_templates.md` | 3D HTML expansion template |
 | `scripts/validate_output.py` | Validate output structure and hard rules |
 | `scripts/prefs.py` | View / update local preferences |
 
@@ -75,7 +76,7 @@ Preferences stay on this machine; no upload and no service.
 README.md / README.en.md     documentation (Chinese / English)
 AGENT.md                     steps for an AI agent to reproduce and maintain
 wish-expand/SKILL.md         main rules
-wish-expand/references/      templates, preference protocol, model profiles
+wish-expand/references/      3D HTML template, interactive protocol, preference rules, FAQ
 wish-expand/scripts/         validation and preference scripts
 wish-expand/schema/          output and preference schemas
 wish-expand/tests/           hard-rule / structure tests
@@ -83,9 +84,10 @@ wish-expand/tests/           hard-rule / structure tests
 
 ## Boundaries
 
+- Only 3D HTML (web 3D scenes); not 3D modelling, generic image generation, generic coding, model benchmarking or text writing.
 - Produces a prompt only; does not execute the target tool or decide for the user.
 - Original words first; only necessary information is added, without changing the goal or inventing requirements.
-- The model tier is detected automatically; when uncertain, it takes the conservative path and does not ask the user whether they are local or cloud.
+- Offline; no local search tools; no fabricated sources or statistics.
 - Preferences live in one local JSONL file; moving machines means moving that file.
 - Tests cover structure and hard rules only, not semantic output quality.
 

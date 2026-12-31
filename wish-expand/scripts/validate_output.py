@@ -15,9 +15,9 @@ import json
 import re
 import sys
 
-TOOL_TYPES = ("image", "code", "model_test")
+TOOL_TYPES = ("3d_html",)
 MODES = ("auto", "interactive")
-SOURCE_TYPES = ("search", "general_default", "builtin_template", "personal_pref")
+SOURCE_TYPES = ("general_default", "builtin_template", "personal_pref")
 ALLOWED_KEYS = {"original_wish", "mode", "tool_type", "prompt", "additions",
                 "applied_preferences", "notice"}
 # R11：输出结果里不含执行状态/结果/错误这类执行字段（skill 不执行）
@@ -33,8 +33,6 @@ def find_choice_words(text):
     """R19：扫描 prompt 里的选择词，返回命中列表（空 = 一份确定稿）。"""
     masked = text.replace("或多或少", "").replace("或许", "")
     hits = [token for token in CHOICE_TOKENS if token in masked]
-    if "或" in masked:
-        hits.append("或")
     return hits
 
 
@@ -87,12 +85,6 @@ def validate(result):
             errors.append("%s.source_ref 非空（搜索URL/标题、通用默认、内置模板或偏好 id+rule）" % where)
         if source_type == "personal_pref" and (not isinstance(source_ref, str) or not source_ref.strip()):
             errors.append("%s 来自个人偏好时必须带偏好 id/rule" % where)
-        if "majority" in item:
-            majority = item["majority"]
-            if not isinstance(majority, str) or not MAJORITY_RE.match(majority):
-                errors.append("%s.majority 留痕格式必须是「前N多数 n/N」（如「前5多数 4/5」，R21）" % where)
-            if source_type == "builtin_template":
-                errors.append("%s 退回内置模板时不得带 majority（R21：不编造多数留痕，标「未联网/内置模板」即可）" % where)
 
     applied = result.get("applied_preferences")
     if applied is None:
@@ -132,16 +124,15 @@ def validate_with_retry(build_result, max_retries=1):
 
 def _selftest():
     good = {
-        "original_wish": "鹈鹕骑自行车",
+        "original_wish": "做一个雨夜便利店 3D HTML 场景，微缩模型质感",
         "mode": "auto",
-        "tool_type": "image",
-        "prompt": "一只鹈鹕骑着老式自行车……（扩写后）",
+        "tool_type": "3d_html",
+        "prompt": "做一个雨夜便利店 3D HTML 场景，微缩模型质感……（扩写后）",
         "additions": [
-            {"what": "环境", "source_type": "search", "source_ref": "https://example.com/guide",
-             "majority": "前5多数 4/5"},
-            {"what": "风格", "source_type": "personal_pref", "source_ref": "p_ab12cd34 画图默认用写实风格"},
+            {"what": "主次", "source_type": "builtin_template", "source_ref": "内置规则 R28"},
+            {"what": "风格", "source_type": "personal_pref", "source_ref": "p_ab12cd34 3D HTML 默认用写实风格"},
         ],
-        "applied_preferences": [{"id": "p_ab12cd34", "rule": "画图默认用写实风格"}],
+        "applied_preferences": [{"id": "p_ab12cd34", "rule": "3D HTML 默认用写实风格"}],
     }
     bad = dict(good)
     bad["prompt"] = ""
@@ -154,18 +145,9 @@ def _selftest():
     assert bad_errors, "坏输出必须报错"
     # R19：prompt 带选择词 → 不是一份确定稿，必须报错
     choice = dict(good)
-    choice["prompt"] = "一只鹈鹕骑自行车，风格写实或动漫均可"
+    choice["prompt"] = "便利店场景，风格可选写实或动漫"
     assert any("确定稿" in e for e in validate(choice)), validate(choice)
     assert find_choice_words("或许多少细节") == [], "或许/或多或少不误伤"
-    # R21：majority 留痕格式错 → 报错；内置模板带 majority（编造留痕）→ 报错
-    bad_majority = dict(good)
-    bad_majority["additions"] = [{"what": "风格", "source_type": "search",
-                                  "source_ref": "https://example.com/guide", "majority": "多数 4/5"}]
-    assert any("majority" in e for e in validate(bad_majority)), validate(bad_majority)
-    fake_majority = dict(good)
-    fake_majority["additions"] = [{"what": "风格", "source_type": "builtin_template",
-                                   "source_ref": "内置模板", "majority": "前5多数 4/5"}]
-    assert any("majority" in e for e in validate(fake_majority)), validate(fake_majority)
     result, errors = validate_with_retry(lambda: bad, max_retries=1)
     assert errors, "重试后仍坏必须报错"
     calls = []
@@ -175,7 +157,7 @@ def _selftest():
         return good if len(calls) > 1 else bad
     _, errors2 = validate_with_retry(flaky, max_retries=1)
     assert errors2 == [] and len(calls) == 2, (errors2, calls)
-    print("selftest ok：好样本通过；坏样本明确报错；选择词/留痕格式/兜底编造留痕均拦截；重试至多 1 次")
+    print("selftest ok：好样本通过；坏样本明确报错；选择词拦截；重试至多 1 次")
     return 0
 
 

@@ -29,7 +29,7 @@ INTERACTIVE_EXTRACT_MIN = 5  # 第二层偏好整理窗：5–10 轮
 INTERACTIVE_EXTRACT_MAX = 10
 
 MODES = ("auto", "interactive")
-SCOPES = ("image", "code", "model_test", "all")
+SCOPES = ("3d_html", "image", "code", "model_test", "all")
 CATEGORIES = ("style", "detail_level", "language", "structure", "constraint", "other")
 SOURCES = ("explicit_remember", "repeated_correction", "manual")
 SOURCE_STRENGTH = {"explicit_remember": 3, "repeated_correction": 2, "manual": 1}
@@ -580,14 +580,14 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("load", help="读取并输出规范化状态与偏好")
-    sub.add_parser("session-start", help="新会话第一次使用：强制 mode=auto")
+    sub.add_parser("session-start", help="兼容旧接口：强制 mode=auto；当前流程不依赖")
 
-    p = sub.add_parser("set-mode", help="切换模式")
+    p = sub.add_parser("set-mode", help="兼容旧接口：切换 mode；当前流程以对话上下文为准")
     p.add_argument("--mode", required=True, choices=MODES)
 
     sub.add_parser("success", help="第一层成功交付：计数+1，满5次提示")
-    sub.add_parser("interactive-round", help="第二层完成一轮互动：累计轮次，5–10轮提示整理偏好")
-    sub.add_parser("extract-done", help="完成一次第二层偏好整理：清窗口计数")
+    sub.add_parser("interactive-round", help="兼容旧接口：累计互动轮次；当前流程不依赖")
+    sub.add_parser("extract-done", help="兼容旧接口：清窗口计数；当前流程不依赖")
     p = sub.add_parser("hint", help="吐槽/主动开层触发的开关提示判定")
     p.add_argument("--trigger", required=True, choices=("complaint", "interactive"))
 

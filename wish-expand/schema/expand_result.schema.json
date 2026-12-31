@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "wish-expand 扩写结果",
-  "description": "第一层/第二层最终产出的结构化结果（需求 R11/R19/R21）。只产 prompt，不含任何执行字段；prompt 为一份确定稿（无选择词）；按多数选的补项带 majority 留痕。校验实现：scripts/validate_output.py（标准库）。",
+  "description": "第一层/第二层最终产出的结构化结果。只产 3D HTML 的 prompt，不含任何执行字段；prompt 为一份确定稿；补项来源为内置规则/通用默认/个人偏好。校验实现：scripts/validate_output.py（标准库）。",
   "type": "object",
   "additionalProperties": false,
   "required": ["original_wish", "mode", "tool_type", "prompt", "additions", "applied_preferences"],
@@ -16,17 +16,17 @@
       "description": "auto=第一层自动扩写；interactive=第二层交互式智能扩写"
     },
     "tool_type": {
-      "enum": ["image", "code", "model_test"],
-      "description": "画图/视觉、写码、测模型；判不出时默认 image 并保留原话"
+      "enum": ["3d_html"],
+      "description": "只支持 3D HTML（用 3D 做网页场景）"
     },
     "prompt": {
       "type": "string",
       "minLength": 1,
-      "description": "扩写后的 prompt/可直接粘贴的提示词或任务规格文本。R19：只给一份确定稿，不得出现「或/可选/均可/两套参数并列」式选择词（validate_output.py 扫描硬闸）"
+      "description": "扩写后的 3D HTML 制作 prompt/可直接粘贴的提示词；只给一份确定稿，不主动并列方案"
     },
     "additions": {
       "type": "array",
-      "description": "补项清单，与用户原话分开列；每项必须可溯源；按前 5 多数选的项带 majority 留痕（R21）",
+      "description": "补项清单，与用户原话分开列；每项必须可溯源",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -34,18 +34,13 @@
         "properties": {
           "what": {"type": "string", "minLength": 1, "description": "补了什么维度"},
           "source_type": {
-            "enum": ["search", "general_default", "builtin_template", "personal_pref"],
-            "description": "搜索 / 通用默认 / 内置模板（未联网兜底）/ 个人偏好"
+            "enum": ["general_default", "builtin_template", "personal_pref"],
+            "description": "通用默认 / 内置规则 / 个人偏好"
           },
           "source_ref": {
             "type": "string",
             "minLength": 1,
-            "description": "搜索 URL/标题、'通用默认'、'内置模板'，或偏好 id+rule"
-          },
-          "majority": {
-            "type": "string",
-            "pattern": "^前\\d+多数 \\d+/\\d+$",
-            "description": "R21 多数留痕：按前 5 多数选的项标「前N多数 n/N」（如「前5多数 4/5」），与来源（source_ref）一起构成留痕；必须与真实前 5 参照对象一致，不得编造；builtin_template 项禁止带（校验器硬闸）；非多数选的项可省略"
+            "description": "内置规则、'通用默认'，或偏好 id+rule"
           }
         }
       }
