@@ -17,7 +17,7 @@ import sys
 
 TOOL_TYPES = ("3d_html", "general")
 MODES = ("auto", "interactive")
-SOURCE_TYPES = ("general_default", "builtin_template", "personal_pref")
+SOURCE_TYPES = ("search", "general_default", "builtin_template", "personal_pref")
 ALLOWED_KEYS = {"original_wish", "mode", "tool_type", "prompt", "additions",
                 "applied_preferences", "notice"}
 # R11：输出结果里不含执行状态/结果/错误这类执行字段（skill 不执行）

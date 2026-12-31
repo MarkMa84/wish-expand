@@ -20,7 +20,7 @@ It focuses on **3D HTML** (web 3D scenes, e.g. a Three.js single page), includin
 - **Two modes**: automatic expansion by default, no questions; say "open layer two" to align first
 - **Learns over time**: stable preferences collected during interaction are reused automatically
 - **Prompt only**: no runnable project, no code execution, no model calls
-- **Offline, no local dependencies**: no external search, no private local tools; ships with its own rules and templates
+- **Offline by default, no local dependencies**: no private local tools; optional web search recommends the DeepSeek official API (bring your own key); otherwise uses built-in rules and templates
 
 ## Requirements
 
@@ -29,7 +29,7 @@ It focuses on **3D HTML** (web 3D scenes, e.g. a Three.js single page), includin
 | Host | An AI tool that supports Agent Skills (tested on DSH) |
 | Python | 3.9+ |
 | Dependencies | None; Python standard library only |
-| Network | Not required; the skill itself does not go online |
+| Network | Not required by default; optional web search recommends the DeepSeek official API (bring your own key) |
 | Target | Primarily 3D HTML (web 3D scenes); other types use a general structure |
 
 In short: install it in an Agent Skills host; no extra service and no model weights needed.
@@ -87,7 +87,7 @@ wish-expand/tests/           hard-rule / structure tests
 - Focused on 3D HTML (web 3D scenes), including but not limited to it; not 3D modelling. Other types use a general structure, with no exhaustive list.
 - Produces a prompt only; does not execute the target tool or decide for the user.
 - Original words first; only necessary information is added, without changing the goal or inventing requirements.
-- Offline; no local search tools; no fabricated sources or statistics.
+- Offline by default; no local search tools; optional web search recommends the DeepSeek official API; uses built-in rules without credentials; no fabricated sources or statistics.
 - Preferences live in one local JSONL file; moving machines means moving that file.
 - Tests cover structure and hard rules only, not semantic output quality.
 

@@ -34,8 +34,8 @@
         "properties": {
           "what": {"type": "string", "minLength": 1, "description": "补了什么维度"},
           "source_type": {
-            "enum": ["general_default", "builtin_template", "personal_pref"],
-            "description": "通用默认 / 内置规则 / 个人偏好"
+            "enum": ["search", "general_default", "builtin_template", "personal_pref"],
+            "description": "DeepSeek 官方 API 搜索 / 通用默认 / 内置规则 / 个人偏好"
           },
           "source_ref": {
             "type": "string",
