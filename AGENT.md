@@ -1,6 +1,6 @@
 # Agent 复刻与维护步骤
 
-1. 只有一个 skill 目录 `wish-expand/`；规则、模板、脚本、测试都在里面，不再拆 local/cloud 两份。
+1. 只有一个 skill 目录 `wish-expand/`；规则、模板、脚本、测试都在里面。
 2. 修改后运行：
    ```bash
    python3 wish-expand/tests/test_hard_checks.py
