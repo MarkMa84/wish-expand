@@ -2,7 +2,7 @@
 
 **Wish Expand** · A prompt-expansion tool for people who want 3D HTML: one vague wish becomes a copy-ready 3D HTML production prompt.
 
-It does one thing: **3D HTML** (web 3D scenes, e.g. a Three.js single page). It is not 3D modelling, generic image generation, generic coding, model benchmarking or text writing. Given one vague wish, wish-expand keeps the original words and fills in scene identity, focus, lighting, materials, physics, interaction and acceptance using built-in 3D HTML rules, so an AI can build a readable, working web 3D scene more reliably. It only produces the prompt; it does not run the target tool.
+It focuses on **3D HTML** (web 3D scenes, e.g. a Three.js single page), including but not limited to it; it is not 3D modelling. Given one vague wish, wish-expand keeps the original words and fills in essential details using built-in rules, so AI is more likely to get a usable result; other types use a general structure without forcing 3D rules. It does not advertise an exhaustive list; users are free to explore. It only produces the prompt; it does not run the target tool.
 
 > 中文版：[README.md](README.md) ｜ Steps for an AI agent: [AGENT.md](AGENT.md)
 
@@ -14,7 +14,7 @@ It does one thing: **3D HTML** (web 3D scenes, e.g. a Three.js single page). It 
 
 ## Features
 
-- **Focused on 3D HTML only**: not 3D modelling and not a general-purpose prompt expander
+- **Focused on 3D HTML, including but not limited to it**: no exhaustive list; other types use a general structure
 - **One wish is enough**: keeps original words and fills in the conditions a 3D HTML scene needs
 - **Built-in scene rules**: scene identity, focus hierarchy, light and colour, materials, physics, final touches, stability, acceptance
 - **Two modes**: automatic expansion by default, no questions; say "open layer two" to align first
@@ -30,7 +30,7 @@ It does one thing: **3D HTML** (web 3D scenes, e.g. a Three.js single page). It 
 | Python | 3.9+ |
 | Dependencies | None; Python standard library only |
 | Network | Not required; the skill itself does not go online |
-| Target | 3D HTML (web 3D scenes) wishes only |
+| Target | Primarily 3D HTML (web 3D scenes); other types use a general structure |
 
 In short: install it in an Agent Skills host; no extra service and no model weights needed.
 
@@ -58,7 +58,7 @@ Then give it a 3D HTML wish, for example: "Build a rainy-night convenience store
 | Entry | Description |
 |---|---|
 | `SKILL.md` | Rules and main flow |
-| `references/expand_templates.md` | 3D HTML expansion template |
+| `references/expand_templates.md` | 3D HTML template + general structure |
 | `scripts/validate_output.py` | Validate output structure and hard rules |
 | `scripts/prefs.py` | View / update local preferences |
 
@@ -84,7 +84,7 @@ wish-expand/tests/           hard-rule / structure tests
 
 ## Boundaries
 
-- Only 3D HTML (web 3D scenes); not 3D modelling, generic image generation, generic coding, model benchmarking or text writing.
+- Focused on 3D HTML (web 3D scenes), including but not limited to it; not 3D modelling. Other types use a general structure, with no exhaustive list.
 - Produces a prompt only; does not execute the target tool or decide for the user.
 - Original words first; only necessary information is added, without changing the goal or inventing requirements.
 - Offline; no local search tools; no fabricated sources or statistics.

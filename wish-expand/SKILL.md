@@ -1,6 +1,6 @@
 ---
 name: wish-expand
-description: 许愿扩写（wish-expand）：只做 3D HTML（用 3D 做网页场景，如 Three.js 单页）的 prompt 扩写。用户给一句模糊愿望，默认第一层自动扩写成一份可直接粘贴给 AI 的 3D HTML 制作 prompt；第二层交互校准需用户明确说「开第二层」。只产 prompt，不执行目标工具，不支持其他任务类型。
+description: 许愿扩写（wish-expand）：把一句模糊愿望扩写成可直接粘贴的 prompt；重点打磨 3D HTML（用 3D 做网页场景，如 Three.js 单页），能力包括但不限于，不主动扩展清单；第二层交互校准需用户明确说「开第二层」。只产 prompt，不执行目标工具。
 user-invocable: true
 ---
 
@@ -12,7 +12,7 @@ user-invocable: true
 
 ## 0. 边界（硬规矩，任何情况下不破）
 
-- 只做 prompt 层：只输出可直接粘贴的 3D HTML 制作 prompt 或任务规格文本。
+- 只做 prompt 层：只输出可直接粘贴的 prompt 或任务规格文本。
 - 不生成图片、不写可运行工程、不运行代码、不调用模型、不接执行工具/API。
 - 不碰 runner 引擎、不建准项目、不挂起、不修改 prompt-master。
 - **不联网、不依赖任何本机搜索工具或私有脚本**；只用用户原话、已存偏好和本 skill 自带的内置规则/模板。
@@ -36,9 +36,9 @@ user-invocable: true
 **绝不问用户任何问题、不抛选择题、不等确认。** 固定流水线：
 
 1. **读偏好**：`python3 scripts/prefs.py load`（没有偏好为空，不报错）。
-2. **只处理 3D HTML 愿望**：确认用户要的是 3D HTML / 网页 3D 场景。不是这一类，直接说明「目前只支持 3D HTML」并停止扩写，不套用视觉模板。
+2. **识别任务**：命中 3D HTML（用 3D 做网页场景）走专用结构；其他类型走通用结构（原话、目标、输入/上下文、输出形式、约束、验收），不硬套 3D/视觉规则。不主动扩清单，用户给什么就按什么扩。
 3. **合成扩写**，优先级：**当前愿望原话 > 已存个人偏好 > 内置 3D HTML 规则/模板**。冲突以原话为准；单次冲突不删已存偏好。
-4. **按 3D HTML 结构扩写**：结构见 `references/expand_templates.md`，规则见第 7 节。先把宏观架构、场景身份、焦点主次写在最前面，再写光色、材质、物理、交互和验收。
+4. **按对应结构扩写**：3D HTML 用 `references/expand_templates.md` 的第 1 节和本文第 7 节；其他类型用该文件第 2 节的通用结构。3D HTML 先把宏观架构、场景身份、焦点主次写在最前面，再写光色、材质、物理、交互和验收。
 5. **硬校验**：把结果写成 JSON 过 `python3 scripts/validate_output.py`（schema + 原话保真 + 补项溯源）。失败最多自动重试 1 次；再失败明确报错，不编造、不假装通过。
 6. **输出**给用户：扩写后的 prompt（可直接粘贴）＋ 补项清单（每条带来源）＋ 本次套用的偏好列表；仅当命中告知时机才带一次性开关提示（第 4 节）。
 
@@ -88,7 +88,7 @@ python3 scripts/prefs.py success   # layer1_count+1；输出 hint_needed=true �
 - 不编造 URL、标题或统计。
 
 
-## 7. 3D HTML 内容规则（R22–R43）
+## 7. 3D HTML 内容规则（R22–R43；通用任务不硬套）
 
 - **R22 尊重物理引擎（3D HTML 场景通用）**：任何视觉效果都必须有物理来源和合理运动；物理一致性优先于装饰性光效。扩写后的 prompt 必须写成具体约束，不能只写一句「注意物理」；**物理红线前置到目标/硬边界的靠前位置，不能埋在风格和细节后面**：
   - 雨滴/雨丝：数量、密度、落点、雨势与风参数联动；不能只出现一滴；风参数改变时雨丝倾斜合理。
@@ -217,8 +217,8 @@ python3 scripts/prefs.py success   # layer1_count+1；输出 hint_needed=true �
 {
   "original_wish": "用户原话（一字不改）",
   "mode": "auto | interactive",
-  "tool_type": "3d_html",
-  "prompt": "扩写后的 3D HTML 制作 prompt（可直接粘贴）",
+  "tool_type": "3d_html | general",
+  "prompt": "扩写后的 prompt（可直接粘贴）",
   "additions": [
     {"what": "补了什么维度", "source_type": "builtin_template | general_default | personal_pref", "source_ref": "内置规则/通用默认/偏好 id+rule"}
   ],

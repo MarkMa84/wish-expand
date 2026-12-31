@@ -53,6 +53,11 @@ class SchemaTests(unittest.TestCase):
     def test_3d_html_valid(self):
         self.assertEqual(validate_output.validate(make_result()), [])
 
+    def test_general_type_valid(self):
+        r = make_result(tool_type="general", original_wish="帮我写一封请假邮件",
+                        prompt="帮我写一封请假邮件；目标：……")
+        self.assertEqual(validate_output.validate(r), [])
+
     def test_other_tool_type_rejected(self):
         for t in ("image", "code", "model_test"):
             r = make_result(tool_type=t)
@@ -140,11 +145,11 @@ class PrefsTests(unittest.TestCase):
 
 
 class DocsTests(unittest.TestCase):
-    def test_scope_is_3d_html_only(self):
+    def test_scope_is_3d_html_focus_but_not_only(self):
         skill = open(os.path.join(SKILL_DIR, "SKILL.md"), encoding="utf-8").read()
         self.assertIn("3D HTML", skill)
-        self.assertIn("只支持 3D HTML", skill)
-        self.assertIn('"tool_type": "3d_html"', skill)
+        self.assertIn("包括但不限于", skill)
+        self.assertIn('"tool_type": "3d_html | general"', skill)
         self.assertLess(skill.count("\n"), 500)
         for banned in ("画图/写码/测模型", "~/bin/websearch", "tavily", "search_chain", "model_profiles.md"):
             self.assertNotIn(banned, skill, banned)

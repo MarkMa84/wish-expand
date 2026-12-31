@@ -15,7 +15,7 @@ import json
 import re
 import sys
 
-TOOL_TYPES = ("3d_html",)
+TOOL_TYPES = ("3d_html", "general")
 MODES = ("auto", "interactive")
 SOURCE_TYPES = ("general_default", "builtin_template", "personal_pref")
 ALLOWED_KEYS = {"original_wish", "mode", "tool_type", "prompt", "additions",

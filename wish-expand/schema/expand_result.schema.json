@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "wish-expand 扩写结果",
-  "description": "第一层/第二层最终产出的结构化结果。只产 3D HTML 的 prompt，不含任何执行字段；prompt 为一份确定稿；补项来源为内置规则/通用默认/个人偏好。校验实现：scripts/validate_output.py（标准库）。",
+  "description": "第一层/第二层最终产出的结构化结果。只产 prompt，不含任何执行字段；prompt 为一份确定稿；补项来源为内置规则/通用默认/个人偏好。校验实现：scripts/validate_output.py（标准库）。",
   "type": "object",
   "additionalProperties": false,
   "required": ["original_wish", "mode", "tool_type", "prompt", "additions", "applied_preferences"],
@@ -16,13 +16,13 @@
       "description": "auto=第一层自动扩写；interactive=第二层交互式智能扩写"
     },
     "tool_type": {
-      "enum": ["3d_html"],
-      "description": "只支持 3D HTML（用 3D 做网页场景）"
+      "enum": ["3d_html", "general"],
+      "description": "3d_html=3D HTML（重点打磨）；general=其他类型的通用结构（不硬套视觉规则）"
     },
     "prompt": {
       "type": "string",
       "minLength": 1,
-      "description": "扩写后的 3D HTML 制作 prompt/可直接粘贴的提示词；只给一份确定稿，不主动并列方案"
+      "description": "扩写后的 prompt/可直接粘贴的提示词；只给一份确定稿，不主动并列方案"
     },
     "additions": {
       "type": "array",
