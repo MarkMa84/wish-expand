@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -171,15 +172,19 @@ class DocsTests(unittest.TestCase):
 
     def test_no_private_local_dependencies_in_public_files(self):
         root = os.path.dirname(SKILL_DIR)
-        for dirpath, _, files in os.walk(root):
-            if "/tests" in dirpath or "/.git" in dirpath:
-                continue
-            for name in files:
-                if not name.endswith((".md", ".py", ".json")):
-                    continue
-                text = open(os.path.join(dirpath, name), encoding="utf-8").read()
-                for banned in ("~/bin/websearch", "search_chain", "tavily", "firecrawl", "192.168.", "macmini", "WorkBuddy"):
-                    self.assertNotIn(banned, text, "%s contains %s" % (name, banned))
+        with tempfile.TemporaryDirectory(prefix="wish-expand-public-") as tmp:
+            public_root = os.path.join(tmp, "public")
+            shutil.copytree(
+                root, public_root,
+                ignore=shutil.ignore_patterns(".git", "tests", "__pycache__"),
+            )
+            for dirpath, _, files in os.walk(public_root):
+                for name in files:
+                    if not name.endswith((".md", ".py", ".json")):
+                        continue
+                    text = open(os.path.join(dirpath, name), encoding="utf-8").read()
+                    for banned in ("~/bin/websearch", "search_chain", "tavily", "firecrawl", "192.168.", "macmini", "WorkBuddy"):
+                        self.assertNotIn(banned, text, "%s contains %s" % (name, banned))
 
     def test_templates_are_3d_html_only(self):
         t = open(os.path.join(SKILL_DIR, "references", "expand_templates.md"), encoding="utf-8").read()
