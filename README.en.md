@@ -1,60 +1,53 @@
-# wish-build · wish to finished piece
+# Expand / Expand Plus · wish expansion and build
 
-**Wish Build** · One 3D HTML wish, one entry with two paths: when you only want a prompt, it expands the wish and hands you the prompt; when you want the finished piece, it uses a light build that guards only the floor, not the construction process.
+**Expand** turns a one-line 3D HTML wish into a ready-to-paste prompt. **Expand Plus** appends a light build-light card after that prompt for local or weaker models that need a little scaffolding.
 
 > Chinese: [README.md](README.md) ｜ Steps for an AI agent: [AGENT.md](AGENT.md)
 
-## Who it is for
+## Which one
 
-- **Prompt first**: you don't need the finished piece yet, or you want to feed the prompt into another tool
-- **Finished piece now**: no prompt or process, just a working 3D HTML result
-- **Floor matters**: you want floating parts, clipping, misaligned axes and empty scenes caught at a basic level
-- **Personal habits**: prompt mode reuses the expansion rules and local preferences
+| | Expand | Expand Plus |
+|---|---|---|
+| For | Cloud/strong models, or prompt-only use | Local/weaker models, or builds that need scaffolding |
+| What it does | Expands the wish into a prompt only | Expands first, appends build-light, then builds |
+| Output | Prompt | Single-file HTML (+ final screenshot if available) |
+| Cost | Low, no execution | Light execution; default screenshot when a browser is available, no fixed round count |
+| Rules | Full expand rules | The same expand rules + a one-page build-light floor card |
+
+**No smart routing.** Ship two separate skills and let the user choose by model and scenario: cloud uses `expand` and then executes on its own; local uses `expand-plus`. Clearer than letting a skill guess model capability.
 
 ## Features
 
-- **One entry, two modes**: prompt mode by default; build mode when you explicitly want the finished piece. No second skill to pair with.
-- **Expansion rules bundled**: the former wish-expand rules and templates now live in `wish-build/references/expand/`; no dependency on another skill being loaded.
-- **Active scene expansion**: build mode adds background, surroundings, visitors/crowds, supporting facilities and low-weight environment elements instead of waiting for every item to be named.
-- **Guard the floor, not the ceiling**: build only guards that it opens, the subject is complete, the default view shows the entrance, and there are no obvious physical defects; composition, detail and style stay with the model.
-- **Bright, vivid defaults**: when no style is specified, prefer bright, vivid, high-contrast, slightly cartoonish looks; restraint is opt-in.
-- **Light build**: no plan, no mandatory audit, no mandatory multi-view shots, no fixed round count; fix visible defects, and after two failed attempts on the same issue stop and report honestly.
-- **Prompt mode does not execute**: it outputs a prompt only; no HTML and no browser.
+- **Guard the floor, not the ceiling**: Expand clarifies subject, entrance and scene priming; Expand Plus only adds "opens, complete subject, entrance visible in the default view, no obvious physical defects".
+- **No plan file**: no fixed subject checklist, no mandatory `window.__WISH_AUDIT__`, no mandatory multi-view shots, no fixed round count.
+- **Verify when useful**: take a default screenshot when a browser is available; without one, deliver an unverified draft and say so rather than claiming checks passed.
+- **Rules bundled**: the full Expand rules, templates and scripts ship inside both skills; no second skill needs to be loaded.
+- **Bright, vivid defaults**: when no style is specified, prefer bright, vivid, high-contrast, slightly cartoonish looks.
 
 ## Requirements
 
 | Item | Requirement |
 |---|---|
 | Host | An AI tool that supports Agent Skills (tested on DSH) |
-| Prompt mode | No browser or execution environment needed |
-| Build mode | Host needs to edit files; a browser/screenshot helps, but without it deliver an unverified draft and say so |
-| Python (optional) | 3.9+; needed only for the local validation/preference scripts in prompt mode |
+| Expand | No browser or execution environment needed |
+| Expand Plus | Host needs to edit files; a browser/screenshot helps, but without it deliver an unverified draft and say so |
+| Python (optional) | 3.9+; needed only for the local validation/preference scripts in Expand |
 | Target | Single-file Three.js 3D HTML currently |
-
-## Choosing a mode
-
-| | Prompt mode (default) | Build mode |
-|---|---|---|
-| When | You only want a prompt / will generate elsewhere | You want the finished piece / direct build / sturdy structure |
-| What happens | Expand the wish and output a prompt (plus a checklist if needed) | Think through the subject, build, add scenes; guard only the floor, no fixed acceptance sheet |
-| Output | Prompt | Single-file HTML + final screenshots |
-| Cost | Low, no execution | Light execution; take a default screenshot when a browser is available, no fixed round count |
-
-Say "give me a prompt / expand / prompt only" for prompt mode; say "make the finished piece / build it / it must open / structure must be solid" for build mode. With no explicit request for a finished piece, prompt mode is the default and the skill does not interrupt to ask.
 
 ## Quick start
 
 ```bash
 git clone <this repo> ~/wish-expand
 mkdir -p ~/.dsh/skills
-ln -s ~/wish-expand/wish-build ~/.dsh/skills/wish-build
+ln -s ~/wish-expand/expand ~/.dsh/skills/expand
+ln -s ~/wish-expand/expand-plus ~/.dsh/skills/expand-plus
 ```
 
-Prompt only:
+Prompt only (cloud model):
 
 > Build a kids' water park with a spiral slide as the main attraction, as a 3D HTML scene with bright cartoon colors; give me the prompt.
 
-Finished piece:
+Finished piece (local model):
 
 > Build a kids' water park with a spiral slide as the main attraction, as a 3D HTML scene with bright cartoon colors; make the finished piece and keep the structure solid.
 
@@ -62,40 +55,43 @@ Finished piece:
 
 | Entry | Description |
 |---|---|
-| `SKILL.md` | Single entry: mode switch + prompt stage + build flow |
-| `references/expand/SKILL.md` | Full former wish-expand rules, bundled |
-| `references/expand/references/` | Expansion templates, detail review, interaction and preference rules |
-| `references/selfcheck.md` | Optional geometry/scene-label reference; the default build does not read it |
-| `references/expand/scripts/validate_output.py` | Optional prompt-output structure validation |
-| `references/expand/scripts/prefs.py` | View/update local prompt-mode preferences |
+| `expand/SKILL.md` | Expand: prompt-only entry |
+| `expand-plus/SKILL.md` | Expand Plus: expand → build-light entry |
+| `expand/references/expand/SKILL.md` | Full Expand rules (Expand Plus also bundles a copy) |
+| `expand-plus/references/expand/` | Full Expand rules bundled with Expand Plus |
+| `expand-plus/references/selfcheck.md` | Optional structure self-check reference; not read by default |
+| `expand/references/expand/scripts/validate_output.py` | Optional prompt-output structure validation |
+| `expand/references/expand/scripts/prefs.py` | View/update local Expand preferences |
 
 ## Configuration
 
 | Variable | Default | Description |
 |---|---|---|
-| `WISH_EXPAND_PREFS` | `~/.wish-expand/preferences.jsonl` | Local preference file for prompt mode |
+| `WISH_EXPAND_PREFS` | `~/.wish-expand/preferences.jsonl` | Local preference file for Expand (legacy-compatible path) |
 
-Preferences stay on this machine; no upload and no service. Build mode does not depend on that file.
+Preferences stay on this machine; no upload and no service. Expand Plus does not depend on that file.
 
 ## Layout
 
 ```
 README.md / README.en.md            documentation (Chinese / English)
 AGENT.md                            steps for an AI agent to reproduce and maintain
-wish-build/SKILL.md                 single entry: mode switch + prompt stage + build flow
-wish-build/references/expand/       former wish-expand rules, templates, scripts and tests
-wish-build/references/selfcheck.md  build self-check reference
-wish-build/tests/                   structure tests
+expand/SKILL.md                     Expand entry: prompt only
+expand/references/expand/           full expansion rules, templates, scripts and tests
+expand-plus/SKILL.md                Expand Plus entry: expand + build-light
+expand-plus/references/expand/      bundled full Expand rules
+expand-plus/references/selfcheck.md optional structure self-check reference
+expand-plus/tests/                  structure tests for both skills
 ```
 
 ## Boundaries
 
 - Currently single-file Three.js 3D HTML only; user-specified technology/format/existing entry takes priority.
-- Prompt mode produces a prompt only; build mode does not create formal projects or enter the runner flow.
-- The former standalone wish-expand skill is merged into this skill and is no longer maintained separately; do not rely on pairing two skills.
-- The old wish-build version with four gates and an independent judge overlapped with the runner engine and is retired.
-- A host without browser/screenshot capability must not claim build checks passed; deliver an unverified draft and say so.
-- The default build does not run fixed geometry assertions; use `references/selfcheck.md` only when the user explicitly asks for a structure check; final aesthetics still require a human eye.
+- Expand produces a prompt only; Expand Plus does not create formal projects or enter the runner flow.
+- The former standalone `wish-expand` skill is merged into `expand` / `expand-plus` and is no longer maintained separately.
+- The old `wish-build` version with four gates and an independent judge overlapped with the runner engine and is retired.
+- Without browser/screenshot capability, Expand Plus must not claim checks passed; deliver an unverified draft and say so.
+- No fixed geometry assertions by default; use `expand-plus/references/selfcheck.md` only when the user explicitly asks for a structure check.
 - Tests cover structure and hard rules, not semantic output quality.
 
 ---

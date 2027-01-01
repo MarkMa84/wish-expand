@@ -1,10 +1,10 @@
 ---
-name: wish-expand
+name: expand
 description: 许愿扩写（wish-expand）：把一句模糊愿望扩写成可直接粘贴的 prompt；重点打磨 3D HTML（用 3D 做网页场景，如 Three.js 单页），能力包括但不限于，不主动扩展清单；默认先自动出第一版，交付后主动邀请用户反馈，用户回应后再交互校准。只产 prompt，不执行目标工具。
 user-invocable: true
 ---
 
-# wish-expand · 许愿扩写（3D HTML）
+# Expand · 许愿扩写（3D HTML）
 
 把一句模糊愿望，扩写成一份**可直接粘贴给 AI 使用**的 prompt。
 
