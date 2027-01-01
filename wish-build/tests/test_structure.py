@@ -11,19 +11,19 @@ class WishBuildStructureTests(unittest.TestCase):
         for phrase in (
             "一个入口，两段路",
             "prompt 模式（默认）",
-            "build 模式",
+            "build 模式（轻）",
             "references/expand/SKILL.md",
-            "先做完整主体",
-            "主体完整性",
-            "主体拆解",
-            "默认视角先对主体正面",
-            "不要为了填表写长 plan",
-            "主体要细",
+            "锁下限，不锁上限",
+            "先想清",
+            "主体完整",
+            "默认视角",
+            "不写 plan",
+            "不套固定主体清单",
+            "不要求 `window.__WISH_AUDIT__`",
+            "不强制多视角",
             "场景支撑只要有个样",
-            "最多 3 轮",
-            "R44",
             "已退役",
-            "没有浏览器/截图能力时",
+            "没有浏览器或截图能力",
         ):
             self.assertIn(phrase, text)
         self.assertNotIn("先按 wish-expand 的规则", text)
@@ -35,7 +35,7 @@ class WishBuildStructureTests(unittest.TestCase):
 
     def test_selfcheck_has_semantic_contract_and_loop(self):
         text = open(os.path.join(ROOT, "references", "selfcheck.md"), encoding="utf-8").read()
-        for phrase in ("window.__WISH_AUDIT__", "支撑落地", "路径落位", "最多 3 轮", "未验证"):
+        for phrase in ("window.__WISH_AUDIT__", "支撑落地", "路径落位", "可选的结构自检", "未验证"):
             self.assertIn(phrase, text)
 
     def test_public_snapshot_has_no_private_paths(self):
