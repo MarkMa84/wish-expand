@@ -13,6 +13,8 @@ class WishBuildStructureTests(unittest.TestCase):
             "prompt 模式（默认）",
             "build 模式",
             "references/expand/SKILL.md",
+            "先做完整主体",
+            "主体完整性",
             "最多 3 轮",
             "R44",
             "已退役",
