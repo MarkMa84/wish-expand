@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """wish-expand 输出硬校验（需求 R10/R11/R19/R21，requirement_final v5）。
 
-校验扩写结果 JSON 的形状与必填：原话、模式、工具类型、prompt、补项清单（来源可溯、
+校验扩写结果 JSON 的形状与必填：原话、阶段标识（兼容字段 mode）、工具类型、prompt、补项清单（来源可溯、
 多数留痕格式）、applied_preferences、可选 notice；禁止出现执行类字段；
 R19：prompt 只给一份确定稿，扫描「或/可选/均可/两套/二选一」式选择词；
 R21：additions 的 majority 留痕须符合「前N多数 n/N」格式，内置模板项禁止带（防编造）。

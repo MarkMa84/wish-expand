@@ -91,12 +91,15 @@ def _sanitize_candidate(raw, fallback_ts):
     rule = rule.strip()[:RULE_MAX]
     count = raw.get("count")
     count = count if isinstance(count, int) and not isinstance(count, bool) and count > 0 else 1
+    evidence = raw.get("evidence")
+    evidence = evidence.strip()[:EVIDENCE_MAX] if isinstance(evidence, str) else ""
     ts = _parse_ts(raw.get("last_seen_at")) or fallback_ts
     return {
         "category": category,
         "rule": rule,
         "scope": scope,
         "count": count,
+        "evidence": evidence,
         "last_seen_at": ts.isoformat() if isinstance(ts, datetime.datetime) else now_iso(),
     }
 
@@ -497,8 +500,11 @@ def cmd_correct(args):
     promoted = None
     if hit is None:
         hit = {"category": args.category, "rule": rule, "scope": args.scope, "count": 0,
+               "evidence": (args.evidence or "").strip()[:EVIDENCE_MAX],
                "last_seen_at": now_iso()}
         candidates.append(hit)
+    elif args.evidence:
+        hit["evidence"] = args.evidence.strip()[:EVIDENCE_MAX]
     hit["count"] += 1
     hit["last_seen_at"] = now_iso()
     if hit["count"] >= 2:

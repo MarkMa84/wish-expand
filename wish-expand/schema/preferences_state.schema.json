@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "wish-expand 偏好状态文件行格式",
-  "description": "~/.wish-expand/preferences.jsonl 每行的结构（需求 R6）。本文件只作文档/校验参考，不引入数据库。全文件 = 1 条 state 行（置首）+ N 条 pref 行；UTF-8 无 BOM、LF、每行单 JSON 对象。硬上限：pref ≤50 条、文件 ≤16384 字节、candidates ≤5 条且 30 天过期、rule/evidence ≤120 字。",
+  "description": "~/.wish-expand/preferences.jsonl 每行的结构（需求 R6）。本文件只作文档/校验参考，不引入数据库。全文件 = 1 条 state 行（置首）+ N 条 pref 行；UTF-8 无 BOM、LF、每行单 JSON 对象。存量 mode/hint 字段仅作旧流程兼容。硬上限：pref ≤50 条、文件 ≤16384 字节、candidates ≤5 条且 30 天过期、rule/evidence ≤120 字。",
   "oneOf": [
     {"$ref": "#/definitions/state_line"},
     {"$ref": "#/definitions/pref_line"}
@@ -17,11 +17,11 @@
         "mode": {"enum": ["auto", "interactive"], "description": "兼容字段；模式以当前对话为准，不靠该字段切层"},
         "interactive_rounds": {"type": "integer", "minimum": 0, "description": "保留字段；当前流程不依赖跨会话整理窗"},
         "extract_count": {"type": "integer", "minimum": 0, "description": "保留字段；当前流程不依赖跨会话整理窗"},
-        "layer1_count": {"type": "integer", "minimum": 0, "description": "第一层成功交付累计（跨会话；第二层不算；满 5 触发开关告知）"},
-        "hint_shown": {"type": "boolean", "description": "开关提示是否已展示（每用户仅一次）"},
+        "layer1_count": {"type": "integer", "minimum": 0, "description": "旧流程成功交付计数（兼容保留；不再据此提示开关）"},
+        "hint_shown": {"type": "boolean", "description": "旧开关提示标记（兼容保留）"},
         "candidates": {
           "type": "array", "maxItems": 5,
-          "description": "未升级候选（反复纠正计数用），不参与第一层套用",
+          "description": "未升级反馈候选（偏好种子 + 模型缺陷透镜），不参与阶段一硬套用",
           "items": {
             "type": "object",
             "required": ["category", "rule", "scope", "count", "last_seen_at"],
@@ -30,6 +30,7 @@
               "rule": {"type": "string", "maxLength": 120},
               "scope": {"enum": ["3d_html", "image", "code", "model_test", "all"]},
               "count": {"type": "integer", "minimum": 1},
+              "evidence": {"type": "string", "maxLength": 120, "description": "用户反馈的现象/原话短句；不存聊天全文"},
               "last_seen_at": {"type": "string", "format": "date-time"}
             }
           }

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "wish-expand 扩写结果",
-  "description": "第一层/第二层最终产出的结构化结果。只产 prompt，不含任何执行字段；prompt 为一份确定稿；补项来源为内置规则/通用默认/个人偏好。校验实现：scripts/validate_output.py（标准库）。",
+  "description": "两个阶段产出的结构化结果（首版/用户反馈后的修订版）。只产 prompt，不含任何执行字段；prompt 为一份确定稿；补项来源为内置规则/通用默认/个人偏好。校验实现：scripts/validate_output.py（标准库）。",
   "type": "object",
   "additionalProperties": false,
   "required": ["original_wish", "mode", "tool_type", "prompt", "additions", "applied_preferences"],
@@ -13,7 +13,7 @@
     },
     "mode": {
       "enum": ["auto", "interactive"],
-      "description": "auto=第一层自动扩写；interactive=第二层交互式智能扩写"
+      "description": "阶段标识（兼容字段）：auto=阶段一首版；interactive=阶段二修订版；不是两种模式开关"
     },
     "tool_type": {
       "enum": ["3d_html", "general"],
@@ -60,7 +60,7 @@
     },
     "notice": {
       "type": "string",
-      "description": "可选；仅命中开关告知触发时用（固定话术，每用户仅一次）"
+      "description": "旧开关告知兼容字段，通常省略；主动反馈邀请写在对话输出里，不放进 prompt schema"
     }
   }
 }

@@ -143,6 +143,18 @@ class PrefsTests(unittest.TestCase):
         for k in ("interactive_rounds", "extract_count"):
             self.assertIn(k, s)
 
+    def test_feedback_candidate_keeps_evidence(self):
+        out, code = run_prefs("correct", "--category", "constraint", "--scope", "3d_html",
+                              "--rule", "连接件必须实体搭接",
+                              "--evidence", "横梁两端没搭上斜腿", path=self.path)
+        self.assertEqual(code, 0)
+        data = json.loads(out)
+        self.assertEqual(data["candidates"][0]["count"], 1)
+        self.assertEqual(data["candidates"][0]["evidence"], "横梁两端没搭上斜腿")
+        out, code = run_prefs("load", path=self.path)
+        self.assertEqual(code, 0)
+        self.assertIn("横梁两端没搭上斜腿", out)
+
 
 class DocsTests(unittest.TestCase):
     def test_scope_is_3d_html_focus_but_not_only(self):
@@ -175,6 +187,14 @@ class DocsTests(unittest.TestCase):
         self.assertNotIn("## 2. 写码", t)
         self.assertNotIn("tool_type=image", t)
         self.assertNotIn("tool_type=model_test", t)
+
+    def test_two_stages_and_feedback_invite(self):
+        skill = open(os.path.join(SKILL_DIR, "SKILL.md"), encoding="utf-8").read()
+        self.assertIn("两个阶段（不是两种模式）", skill)
+        self.assertIn("阶段一·先出一版", skill)
+        self.assertIn("交付后主动邀请反馈", skill)
+        self.assertIn("不会描述也没关系", skill)
+        self.assertIn("用户反馈必进候选", skill)
 
 
 if __name__ == "__main__":
