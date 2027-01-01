@@ -201,6 +201,14 @@ class DocsTests(unittest.TestCase):
         self.assertIn("不会描述也没关系", skill)
         self.assertIn("用户反馈必进候选", skill)
 
+    def test_scene_word_expansion_rule(self):
+        skill = open(os.path.join(SKILL_DIR, "SKILL.md"), encoding="utf-8").read()
+        self.assertIn("R22–R44", skill)
+        self.assertIn("R44 场景词展开", skill)
+        self.assertIn("旋转滑梯为主题的儿童水上乐园", skill)
+        t = open(os.path.join(SKILL_DIR, "references", "expand_templates.md"), encoding="utf-8").read()
+        self.assertIn("R44", t)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
