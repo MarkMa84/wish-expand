@@ -15,6 +15,7 @@ class WishBuildStructureTests(unittest.TestCase):
             "references/expand/SKILL.md",
             "先做完整主体",
             "主体完整性",
+            "主体拆解",
             "最多 3 轮",
             "R44",
             "已退役",

@@ -203,8 +203,9 @@ class DocsTests(unittest.TestCase):
 
     def test_scene_word_expansion_rule(self):
         skill = open(os.path.join(SKILL_DIR, "SKILL.md"), encoding="utf-8").read()
-        self.assertIn("R22–R44", skill)
+        self.assertIn("R22–R45", skill)
         self.assertIn("R44 场景词展开", skill)
+        self.assertIn("R45 主体拆解", skill)
         self.assertIn("旋转滑梯为主题的儿童水上乐园", skill)
         t = open(os.path.join(SKILL_DIR, "references", "expand_templates.md"), encoding="utf-8").read()
         self.assertIn("R44", t)
