@@ -8,7 +8,7 @@ user-invocable: true
 
 把一句模糊愿望，扩成一份**可直接粘贴给 AI 使用**的 prompt。
 
-**只做 prompt 层**：不打开浏览器、不写 HTML、不执行目标工具、不建项目。要成品请用 `expand-plus`。
+**只做 prompt 层**：不打开浏览器、不写 HTML、不执行目标工具、不建项目。要成品，就把产出的 prompt 直接交给模型执行；本 skill 不再附加 build 流程。
 
 ## 怎么用
 
@@ -24,3 +24,4 @@ user-invocable: true
 - 不联网、不依赖本机私有工具；只用用户原话、已存偏好和包内规则/模板。
 - 偏好只落本机 `~/.wish-expand/preferences.jsonl`，不上传、不建服务。
 - 不修改 prompt-master，不建准项目，不走 runner。
+- 不再维护 build-light / Expand Plus 流程；经验是：给模型主体和场景的铺垫，比追加施工与自检规则更有效。
