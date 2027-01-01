@@ -16,6 +16,8 @@ class WishBuildStructureTests(unittest.TestCase):
             "先做完整主体",
             "主体完整性",
             "主体拆解",
+            "默认视角先对主体正面",
+            "不要为了填表写长 plan",
             "主体要细",
             "场景支撑只要有个样",
             "最多 3 轮",
