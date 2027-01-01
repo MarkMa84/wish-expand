@@ -36,15 +36,15 @@ def run_prefs(*argv, path=None):
 
 def make_result(**kw):
     out = {
-        "original_wish": "做一个雨夜便利店 3D HTML 场景，微缩模型质感",
+        "original_wish": "做一个旋转滑梯主题的儿童水上乐园 3D HTML 场景，明快卡通色彩",
         "mode": "auto",
         "tool_type": "3d_html",
-        "prompt": "做一个雨夜便利店 3D HTML 场景，微缩模型质感；先写宏观架构和唯一主焦点……",
+        "prompt": "做一个旋转滑梯主题的儿童水上乐园 3D HTML 场景，明快卡通色彩；先写宏观架构和唯一主焦点……",
         "additions": [
             {"what": "主次", "source_type": "builtin_template", "source_ref": "内置规则 R28"},
-            {"what": "风格", "source_type": "personal_pref", "source_ref": "p_ab12cd34 3D HTML 默认用写实材质"},
+            {"what": "风格", "source_type": "personal_pref", "source_ref": "p_ab12cd34 3D HTML 默认用明快鲜艳风格"},
         ],
-        "applied_preferences": [{"id": "p_ab12cd34", "rule": "3D HTML 默认用写实材质"}],
+        "applied_preferences": [{"id": "p_ab12cd34", "rule": "3D HTML 默认用明快鲜艳风格"}],
     }
     out.update(kw)
     return out
@@ -208,6 +208,17 @@ class DocsTests(unittest.TestCase):
         self.assertIn("旋转滑梯为主题的儿童水上乐园", skill)
         t = open(os.path.join(SKILL_DIR, "references", "expand_templates.md"), encoding="utf-8").read()
         self.assertIn("R44", t)
+
+    def test_default_style_is_vivid_and_scene_agnostic(self):
+        skill = open(os.path.join(SKILL_DIR, "SKILL.md"), encoding="utf-8").read()
+        template = open(os.path.join(SKILL_DIR, "references", "expand_templates.md"), encoding="utf-8").read()
+        detail = open(os.path.join(SKILL_DIR, "references", "detail_expansion.md"), encoding="utf-8").read()
+        self.assertIn("默认明快、鲜艳、讨喜、强对比", skill)
+        self.assertIn("默认明快、鲜艳、讨喜、强对比", template)
+        for term in ("雨" + "夜", "便" + "利" + "店", "雨" + "丝", "积" + "水"):
+            self.assertNotIn(term, skill, term)
+            self.assertNotIn(term, template, term)
+            self.assertNotIn(term, detail, term)
 
 
 if __name__ == "__main__":

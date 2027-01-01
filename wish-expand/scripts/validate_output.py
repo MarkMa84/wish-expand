@@ -124,15 +124,15 @@ def validate_with_retry(build_result, max_retries=1):
 
 def _selftest():
     good = {
-        "original_wish": "做一个雨夜便利店 3D HTML 场景，微缩模型质感",
+        "original_wish": "做一个旋转滑梯主题的儿童水上乐园 3D HTML 场景，明快卡通色彩",
         "mode": "auto",
         "tool_type": "3d_html",
-        "prompt": "做一个雨夜便利店 3D HTML 场景，微缩模型质感……（扩写后）",
+        "prompt": "做一个旋转滑梯主题的儿童水上乐园 3D HTML 场景，明快卡通色彩……（扩写后）",
         "additions": [
             {"what": "主次", "source_type": "builtin_template", "source_ref": "内置规则 R28"},
-            {"what": "风格", "source_type": "personal_pref", "source_ref": "p_ab12cd34 3D HTML 默认用写实风格"},
+            {"what": "风格", "source_type": "personal_pref", "source_ref": "p_ab12cd34 3D HTML 默认用明快鲜艳风格"},
         ],
-        "applied_preferences": [{"id": "p_ab12cd34", "rule": "3D HTML 默认用写实风格"}],
+        "applied_preferences": [{"id": "p_ab12cd34", "rule": "3D HTML 默认用明快鲜艳风格"}],
     }
     bad = dict(good)
     bad["prompt"] = ""
@@ -145,7 +145,7 @@ def _selftest():
     assert bad_errors, "坏输出必须报错"
     # R19：prompt 带选择词 → 不是一份确定稿，必须报错
     choice = dict(good)
-    choice["prompt"] = "便利店场景，风格可选写实或动漫"
+    choice["prompt"] = "水上乐园场景，风格可选写实或卡通"
     assert any("确定稿" in e for e in validate(choice)), validate(choice)
     assert find_choice_words("或许多少细节") == [], "或许/或多或少不误伤"
     result, errors = validate_with_retry(lambda: bad, max_retries=1)
