@@ -1,109 +1,102 @@
-# wish-expand / wish-build · wish toolkit
+# wish-build · wish to finished piece
 
-**Wish Expand** · A prompt-expansion tool for people who want 3D HTML: one vague wish becomes a copy-ready 3D HTML production prompt.
+**Wish Build** · One 3D HTML wish, one entry with two paths: when you only want a prompt, it expands the wish and hands you the prompt; when you want the finished piece or a sturdy structure, it continues with active scene expansion, self-checks and repair until it delivers a working result.
 
-It focuses on **3D HTML** (web 3D scenes, e.g. a Three.js single page), including but not limited to it; it is not 3D modelling. Given one vague wish, wish-expand keeps the original words and fills in essential details using built-in rules, so AI is more likely to get a usable result; other types use a general structure without forcing 3D rules. It does not advertise an exhaustive list; users are free to explore. It only produces the prompt; it does not run the target tool.
-
-The repo also ships **wish-build** for when you want the finished piece rather than a prompt. It first applies the wish-expand rules, then actively fills in the scene, builds it, runs geometry assertions and screenshot reviews, and allows up to three repair rounds; the user only sees the final result.
-
-> 中文版：[README.md](README.md) ｜ Steps for an AI agent: [AGENT.md](AGENT.md)
+> Chinese: [README.md](README.md) ｜ Steps for an AI agent: [AGENT.md](AGENT.md)
 
 ## Who it is for
 
-- **People who want a 3D HTML scene**: want AI to build a web 3D scene but cannot describe the look, structure, interaction and acceptance
-- **People reproducing a 3D web effect**: have a visual wish and want a more reliable production prompt
-- **People with personal habits**: stable preferences from interactive sessions carry over after switching back to the default mode
-- **People who want the finished piece**: use wish-build to get a working 3D HTML result without reading a prompt
+- **Prompt first**: you don't need the finished piece yet, or you want to feed the prompt into another tool
+- **Finished piece now**: no prompt or process, just a working 3D HTML result
+- **Structure matters**: you want floating parts, clipping, misaligned axes and empty scenes caught by geometry checks and screenshot review
+- **Personal habits**: prompt mode reuses the expansion rules and local preferences
 
 ## Features
 
-- **Focused on 3D HTML, including but not limited to it**: no exhaustive list; other types use a general structure
-- **One wish is enough**: keeps original words and fills in the conditions a 3D HTML scene needs
-- **Built-in scene rules**: scene identity, focus hierarchy, light and colour, materials, physics, final touches, stability, acceptance
-- **Bright, vivid defaults**: when no style is specified, prefer bright, vivid, high-contrast, slightly cartoonish looks; restraint is opt-in
-- **Two modes**: automatic expansion by default, no questions; say "open layer two" to align first
-- **Learns over time**: stable preferences collected during interaction are reused automatically
-- **Prompt only**: no runnable project, no code execution, no model calls
-- **Offline by default, no local dependencies**: no private local tools; optional web search recommends the DeepSeek official API (bring your own key); otherwise uses built-in rules and templates
-- **Direct build entry**: wish-build handles active expansion, self-checks and repair; at most three rounds, with honest reporting if it still fails
+- **One entry, two modes**: prompt mode by default; build mode when you explicitly want the finished piece. No second skill to pair with.
+- **Expansion rules bundled**: the former wish-expand rules and templates now live in `wish-build/references/expand/`; no dependency on another skill being loaded.
+- **Active scene expansion**: build mode adds background, surroundings, visitors/crowds, supporting facilities and low-weight environment elements instead of waiting for every item to be named.
+- **Structure checked first**: geometry assertions cover supports, connections, shared axes, path endpoints and collisions; visual review follows.
+- **Bright, vivid defaults**: when no style is specified, prefer bright, vivid, high-contrast, slightly cartoonish looks; restraint is opt-in.
+- **At most three rounds**: one check → fix → re-check cycle is one round; if the limit is reached, remaining issues are reported honestly.
+- **Prompt mode does not execute**: it outputs a prompt only; no HTML and no browser.
 
 ## Requirements
 
 | Item | Requirement |
 |---|---|
-| Host | An AI tool that supports Agent Skills (tested on DSH); wish-build also needs a host that can run the generated page and take screenshots |
-| Python | 3.9+ |
-| Dependencies | None; Python standard library only |
-| Network | Not required by default; optional web search recommends the DeepSeek official API (bring your own key) |
-| Target | Primarily 3D HTML (web 3D scenes); other types use a general structure |
+| Host | An AI tool that supports Agent Skills (tested on DSH) |
+| Prompt mode | No browser or execution environment needed |
+| Build mode | Host must be able to edit files, open the generated page in a browser, take screenshots, and read console/resource errors |
+| Python (optional) | 3.9+; needed only for the local validation/preference scripts in prompt mode |
+| Target | Single-file Three.js 3D HTML currently |
 
-In short: install it in an Agent Skills host; no extra service and no model weights needed.
+## Choosing a mode
 
-## Which mode to use
-
-| | Automatic expansion (default) | Interactive alignment |
+| | Prompt mode (default) | Build mode |
 |---|---|---|
-| When | You want a prompt from one wish | You are unsure of the direction and want to align first |
-| How | Just state the wish | Say "open layer two" or "interactive expansion" |
-| Cost | No interruption; relies on built-in rules | A few extra turns; can correct and fill blind spots |
-| Output | A ready-to-paste 3D HTML prompt | Aligned prompt plus remembered stable preferences |
+| When | You only want a prompt / will generate elsewhere | You want the finished piece / direct build / sturdy structure |
+| What happens | Expand the wish and output a prompt (plus a checklist if needed) | After the same expansion, add scenes, build, run geometry assertions and visual review |
+| Output | Prompt | Single-file HTML + final screenshots |
+| Cost | Low, no execution | Several build/screenshot rounds; three rounds by default |
+
+Say "give me a prompt / expand / prompt only" for prompt mode; say "make the finished piece / build it / it must open / structure must be solid" for build mode. With no explicit request for a finished piece, prompt mode is the default and the skill does not interrupt to ask.
 
 ## Quick start
 
 ```bash
 git clone <this repo> ~/wish-expand
 mkdir -p ~/.dsh/skills
-ln -s ~/wish-expand/wish-expand ~/.dsh/skills/wish-expand
 ln -s ~/wish-expand/wish-build ~/.dsh/skills/wish-build
 ```
 
-For a prompt, give it a 3D HTML wish, for example: "Build a kids' water park with a spiral slide as the main attraction, as a 3D HTML scene with bright cartoon colors."
+Prompt only:
 
-For the finished piece, give wish-build the same wish: it fills in the scene, builds it, self-checks, and returns only the final result after at most three repair rounds.
+> Build a kids' water park with a spiral slide as the main attraction, as a 3D HTML scene with bright cartoon colors; give me the prompt.
+
+Finished piece:
+
+> Build a kids' water park with a spiral slide as the main attraction, as a 3D HTML scene with bright cartoon colors; make the finished piece and keep the structure solid.
 
 ## Interface
 
 | Entry | Description |
 |---|---|
-| `SKILL.md` | Rules and main flow |
-| `references/expand_templates.md` | 3D HTML template + general structure |
-| `scripts/validate_output.py` | Validate output structure and hard rules |
-| `scripts/prefs.py` | View / update local preferences |
-| `wish-build/SKILL.md` | Direct build flow: plan → build/expand → hard checks → visual review → at most three rounds |
-| `wish-build/references/selfcheck.md` | Geometry assertions, scene labels and colour/detail review templates |
+| `SKILL.md` | Single entry: mode switch + prompt stage + build flow |
+| `references/expand/SKILL.md` | Full former wish-expand rules, bundled |
+| `references/expand/references/` | Expansion templates, detail review, interaction and preference rules |
+| `references/selfcheck.md` | Geometry assertions, scene labels and colour/detail review for build mode |
+| `references/expand/scripts/validate_output.py` | Optional prompt-output structure validation |
+| `references/expand/scripts/prefs.py` | View/update local prompt-mode preferences |
 
 ## Configuration
 
 | Variable | Default | Description |
 |---|---|---|
-| `WISH_EXPAND_PREFS` | `~/.wish-expand/preferences.jsonl` | Local preference file |
+| `WISH_EXPAND_PREFS` | `~/.wish-expand/preferences.jsonl` | Local preference file for prompt mode |
 
-Preferences stay on this machine; no upload and no service.
+Preferences stay on this machine; no upload and no service. Build mode does not depend on that file.
 
 ## Layout
 
 ```
-README.md / README.en.md     documentation (Chinese / English)
-AGENT.md                     steps for an AI agent to reproduce and maintain
-wish-expand/SKILL.md         main rules
-wish-expand/references/      3D HTML template, interactive protocol, preference rules, FAQ
-wish-expand/scripts/         validation and preference scripts
-wish-expand/schema/          output and preference schemas
-wish-expand/tests/           hard-rule / structure tests
-wish-build/SKILL.md          direct build flow (vivid, active expansion, self-check)
-wish-build/references/       geometry assertions, scene labels, visual review
+README.md / README.en.md            documentation (Chinese / English)
+AGENT.md                            steps for an AI agent to reproduce and maintain
+wish-build/SKILL.md                 single entry: mode switch + prompt stage + build flow
+wish-build/references/expand/       former wish-expand rules, templates, scripts and tests
+wish-build/references/selfcheck.md  build self-check reference
+wish-build/tests/                   structure tests
 ```
 
 ## Boundaries
 
-- Focused on 3D HTML (web 3D scenes), including but not limited to it; not 3D modelling. Other types use a general structure, with no exhaustive list.
-- Produces a prompt only; does not execute the target tool or decide for the user.
-- Original words first; only necessary information is added, without changing the goal or inventing requirements.
-- Offline by default; no local search tools; optional web search recommends the DeepSeek official API; uses built-in rules without credentials; no fabricated sources or statistics.
-- Preferences live in one local JSONL file; moving machines means moving that file.
-- Tests cover structure and hard rules only, not semantic output quality.
-- wish-build currently covers single-file Three.js 3D HTML only; a host without browser/screenshot capability cannot claim that self-checks passed.
-- The old wish-build version with four gates and an independent judge overlapped with the runner engine and is retired; the new one does not create projects or rebuild the runner.
+- Currently single-file Three.js 3D HTML only; user-specified technology/format/existing entry takes priority.
+- Prompt mode produces a prompt only; build mode does not create formal projects or enter the runner flow.
+- The former standalone wish-expand skill is merged into this skill and is no longer maintained separately; do not rely on pairing two skills.
+- The old wish-build version with four gates and an independent judge overlapped with the runner engine and is retired.
+- A host without browser/screenshot capability must not claim build self-checks passed.
+- Structural defects are caught by assertions; colour/detail improve through visual review; final aesthetics still require a human eye.
+- Tests cover structure and hard rules, not semantic output quality.
 
 ---
 

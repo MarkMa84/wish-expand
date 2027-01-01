@@ -6,17 +6,25 @@ ROOT = os.path.dirname(HERE)
 
 
 class WishBuildStructureTests(unittest.TestCase):
-    def test_skill_keeps_lightweight_build_loop(self):
+    def test_single_entry_has_prompt_and_build_modes(self):
         text = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
         for phrase in (
-            "主动 build + expand + verify",
+            "一个入口，两段路",
+            "prompt 模式（默认）",
+            "build 模式",
+            "references/expand/SKILL.md",
             "最多 3 轮",
             "R44",
             "已退役",
             "没有浏览器/截图能力时",
-            "wish-expand",
         ):
             self.assertIn(phrase, text)
+        self.assertNotIn("先按 wish-expand 的规则", text)
+
+    def test_expand_rules_are_bundled(self):
+        nested = os.path.join(ROOT, "references", "expand", "SKILL.md")
+        self.assertTrue(os.path.exists(nested), "expand 规则必须随 wish-build 打包")
+        self.assertIn("R44 场景词展开", open(nested, encoding="utf-8").read())
 
     def test_selfcheck_has_semantic_contract_and_loop(self):
         text = open(os.path.join(ROOT, "references", "selfcheck.md"), encoding="utf-8").read()
